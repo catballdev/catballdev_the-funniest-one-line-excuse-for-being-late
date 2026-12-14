@@ -1,8 +1,8 @@
-"""Deterministic make.fun entry writer for The Funniest One-Line Excuse for Being Late.
+"""Write the one-line late excuse for make.fun deterministically.
 
-Reads ``line.txt`` relative to this script's directory and writes it unchanged
-to ``entry.txt`` inside ``MAKEFUN_OUTPUT_DIR`` (defaulting to ``/output``) with
-world-readable (0644) permissions.
+Loads ``line.txt`` from this script's own directory and writes its exact bytes
+to ``entry.txt`` under ``MAKEFUN_OUTPUT_DIR`` (or ``/output`` by default),
+setting mode 0644 so the output is readable by everyone.
 """
 
 import os
@@ -10,8 +10,9 @@ from pathlib import Path
 
 
 def resolve_output_dir() -> Path:
-    """Return the configured output directory, defaulting to /output."""
-    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    """Resolve MAKEFUN_OUTPUT_DIR, falling back to /output when unset or empty."""
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    return Path(configured) if configured else Path("/output")
 
 
 def main() -> None:
